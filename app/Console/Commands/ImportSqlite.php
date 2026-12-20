@@ -29,13 +29,17 @@ class ImportSqlite extends Command
         $src = DB::connection('import_sqlite');
         $dst = DB::connection();
 
-        if ($this->option('fresh')) {
-            foreach (array_reverse($this->tables) as $t) {
-                $dst->table($t)->delete();
-            }
-        }
+        $fresh = (bool) $this->option('fresh');
 
-        $dst->transaction(function () use ($src, $dst) {
+        $dst->transaction(function () use ($src, $dst, $fresh) {
+            // Suppression dans la même transaction : enfants avant parents (clés étrangères).
+            // En cas d'erreur à l'import, tout est annulé, y compris la suppression.
+            if ($fresh) {
+                foreach (array_reverse($this->tables) as $t) {
+                    $dst->table($t)->delete();
+                }
+            }
+
             foreach ($this->tables as $table) {
                 if (! Schema::connection('import_sqlite')->hasTable($table)) {
                     $this->warn("$table : absente de SQLite, ignorée");
