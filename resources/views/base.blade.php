@@ -42,8 +42,13 @@ footer a:hover {
   </div>
 </nav>
   
+          @include('shared.flash')
+          
 
         @yield('content')
+
+      
+
     
 
     

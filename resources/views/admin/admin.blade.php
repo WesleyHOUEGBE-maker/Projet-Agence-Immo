@@ -89,7 +89,7 @@
 
                     <a href="{{ route('dashboard') }}" class="sidebar-brand">
                         <i class="bi bi-buildings me-2"></i>
-                        AGENCE
+                        WESLEYIMMO
                     </a>
 
                     <div class="text-secondary small mt-2">

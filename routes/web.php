@@ -71,7 +71,7 @@ Route::middleware('auth')->group(function () {
 // Vérifie la connexion puis le rôle administrateur.
 Route::prefix('admin')
     ->name('admin.')
-    ->middleware(['auth', 'admin'])
+    ->middleware(['auth', 'admin', 'verified'])
     ->group(function () {
 
         // Gestion des biens immobiliers.
