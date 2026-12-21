@@ -1,4 +1,3 @@
-
 @extends('base')
 
 @section('title', $property->title)
@@ -49,13 +48,29 @@
                         <div class="carousel-inner rounded-4 shadow">
 
                             @foreach ($pictures as $picture)
+                                @php
+                                    $picturePath = $picture->path ?? null;
+                                    $isExternalUrl = $picturePath && \Illuminate\Support\Str::startsWith($picturePath, ['http://', 'https://']);
+                                    $pictureSrc = $isExternalUrl
+                                        ? $picturePath
+                                        : ($picturePath ? asset('storage/' . ltrim($picturePath, '/')) : null);
+                                @endphp
+
                                 <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
 
-                                    <img
-                                        src="{{ asset('storage/' . $picture->path) }}"
-                                        class="d-block w-100 property-carousel-image"
-                                        alt="{{ $property->title }} - Photo {{ $loop->iteration }}"
-                                    >
+                                    @if ($pictureSrc)
+                                        <img
+                                            src="{{ $pictureSrc }}"
+                                            class="d-block w-100 property-carousel-image"
+                                            alt="{{ $property->title }} - Photo {{ $loop->iteration }}"
+                                            onerror="this.closest('.carousel-item').innerHTML = `<div class='property-no-image rounded-4 shadow-sm d-flex flex-column align-items-center justify-content-center'><i class='bi bi-house-door-fill display-1 text-secondary'></i><h5 class='text-secondary mt-3'>Image indisponible</h5></div>`;"
+                                        >
+                                    @else
+                                        <div class="property-no-image rounded-4 shadow-sm d-flex flex-column align-items-center justify-content-center">
+                                            <i class="bi bi-house-door-fill display-1 text-secondary"></i>
+                                            <h5 class="text-secondary mt-3">Image indisponible</h5>
+                                        </div>
+                                    @endif
 
                                     {{-- Numéro de la photo. --}}
                                     <div class="carousel-caption d-none d-md-block">
