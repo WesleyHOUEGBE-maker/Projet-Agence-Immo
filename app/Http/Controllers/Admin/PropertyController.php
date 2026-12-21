@@ -178,4 +178,51 @@ public function update(PropertyFormRequest $request, Property $property)
 
         return redirect()->route('admin.property.index')->with('success','Bien supprimé avec success');
     }
+
+    
+    /**
+     * Envoie une image vers Cloudinary et retourne son URL HTTPS sécurisée.
+     */
+    private function uploadToCloudinary(\Illuminate\Http\UploadedFile $file): string
+    {
+        // Récupère les identifiants Cloudinary depuis config/services.php.
+        $cloudName = config('services.cloudinary.cloud_name');
+        $apiKey    = config('services.cloudinary.api_key');
+        $apiSecret = config('services.cloudinary.api_secret');
+
+        // Vérifie que toutes les variables d'environnement sont bien présentes.
+        if (!$cloudName || !$apiKey || !$apiSecret) {
+            throw new \RuntimeException('Configuration Cloudinary incomplète dans les variables d’environnement.');
+        }
+
+        // Prépare le dossier cible, l'horodatage et la signature attendue par l'API Cloudinary.
+        $timestamp = time();
+        $folder    = 'properties';
+        $signature = sha1("folder={$folder}&timestamp={$timestamp}{$apiSecret}");
+
+        // Envoie le fichier en multipart/form-data vers l'endpoint d'upload Cloudinary.
+        $response = \Illuminate\Support\Facades\Http::attach(
+            'file',
+            fopen($file->getRealPath(), 'r'),
+            $file->getClientOriginalName()
+        )->post("https://api.cloudinary.com/v1_1/{$cloudName}/image/upload", [
+            'api_key'   => $apiKey,
+            'timestamp' => $timestamp,
+            'folder'    => $folder,
+            'signature' => $signature,
+        ]);
+
+        // Lève une exception explicite si l'upload échoue.
+        if (!$response->successful()) {
+            throw new \RuntimeException('Échec de l’upload Cloudinary : ' . $response->body());
+        }
+
+        // Retourne l'URL HTTPS à enregistrer dans property_pictures.path.
+        return $response->json('secure_url');
+    }
+
+
+
+
+    
 }
