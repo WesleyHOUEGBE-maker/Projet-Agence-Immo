@@ -1,20 +1,25 @@
-
 <div class="card property-card border-0 shadow-sm h-100 overflow-hidden">
 
     {{-- Récupère la première image du bien immobilier. --}}
     @php
         $picture = $property->pictures->first();
+        $picturePath = $picture?->path;
+        $isExternalUrl = $picturePath && \Illuminate\Support\Str::startsWith($picturePath, ['http://', 'https://']);
+        $pictureSrc = $isExternalUrl
+            ? $picturePath
+            : ($picturePath ? asset('storage/' . ltrim($picturePath, '/')) : null);
     @endphp
 
     {{-- Conteneur de l'image. --}}
     <div class="property-image-container position-relative">
 
-        @if ($picture)
-            {{-- Affiche la première image du bien. --}}
+        @if ($pictureSrc)
+            {{-- Affiche la première image du bien (Cloudinary ou locale). --}}
             <img
-                src="{{ asset('storage/' . $picture->path) }}"
+                src="{{ $pictureSrc }}"
                 class="property-image w-100"
                 alt="{{ $property->title }}"
+                onerror="this.closest('.property-image-container').innerHTML = `<div class='property-placeholder d-flex align-items-center justify-content-center'><i class='bi bi-house-door fs-1 text-secondary'></i></div>`;"
             >
         @else
             {{-- Affiche une image de remplacement si aucune photo n'existe. --}}
