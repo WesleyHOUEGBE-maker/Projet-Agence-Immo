@@ -1,8 +1,11 @@
+Markdown
 # 🏡 WesleyImmo — Agence immobilière
 
-**WesleyImmo** est une application web de gestion immobilière développée avec Laravel. Elle permet aux visiteurs de consulter des annonces immobilières, de découvrir les caractéristiques des biens et de contacter directement l'agence.
+**WesleyImmo** est une application web de gestion immobilière développée avec **Laravel**. Elle permet aux visiteurs de consulter les annonces immobilières, de découvrir les caractéristiques des biens et de contacter directement l'agence.
 
 L'application dispose également d'un espace d'administration sécurisé permettant de gérer les annonces, les images et les différentes caractéristiques des biens.
+
+🌐 **Démo en ligne :** https://projet-agence-immo.ethiodeploy.app
 
 ## ✨ Fonctionnalités
 
@@ -13,7 +16,7 @@ L'application dispose également d'un espace d'administration sécurisé permett
 - Galerie photos avec carrousel automatique.
 - Affichage des caractéristiques de chaque bien.
 - Formulaire de contact pour chaque annonce.
-- Envoi des demandes de contact par email.
+- Envoi des demandes de contact par e-mail.
 
 ### 🔐 Espace administration
 - Authentification administrateur.
@@ -27,106 +30,74 @@ L'application dispose également d'un espace d'administration sécurisé permett
 ## 🛠️ Technologies utilisées
 
 | Technologie | Utilisation |
-|---|---|
-| PHP 8.2 | Langage backend |
-| Laravel 12 | Framework backend |
-| HTML5 | Structure des pages |
-| CSS3 | Mise en forme |
-| Bootstrap 5 | Interface utilisateur |
-| JavaScript | Interactivité |
-| SQLite | Base de données |
-| Composer | Gestion des dépendances PHP |
-| NPM | Gestion des dépendances JavaScript |
-| Brevo SMTP | Envoi des emails |
-| Git / GitHub | Gestion du versionnement |
+| :--- | :--- |
+| **PHP 8.2 / 8.4** | Serveur de langage (8.2 en local, 8.4 sur EthioDeploy) |
+| **Laravel 12** | Backend du framework |
+| **HTML5 / CSS3** | Structure et mise en forme |
+| **Bootstrap 5** | Interface utilisateur |
+| **JavaScript** | Interactivité |
+| **SQLite / MySQL** | Base de données (SQLite en local, MySQL en production) |
+| **Composer** | Gestion des dépendances PHP |
+| **NPM** | Gestion des dépendances JavaScript |
+| **Brevo SMTP** | Envoi des e-mails |
+| **Git / GitHub** | Gestion du versionnement |
 
-## ⚙️ Installation du projet
+## ⚙️ Installation en local
 
-### 1. Cloner le dépôt
+1. **Cloner le dépôt**
+   ```bash
+   git clone [https://github.com/WesleyHOUEGBE-maker/Projet-Agence-Immo.git](https://github.com/WesleyHOUEGBE-maker/Projet-Agence-Immo.git)
+   cd Projet-Agence-Immo
+Installer les dépendances PHP
 
-```bash
-git clone URL_DU_DEPOT
-cd WesleyImmo
-```
-
-### 2. Installer les dépendances PHP
-
-```bash
+Bash
 composer install
-```
+Installer les dépendances JavaScript
 
-### 3. Installer les dépendances JavaScript
-
-```bash
+Bash
 npm install
-```
+Configurer l'environnement (Windows PowerShell)
 
-### 4. Configurer l'environnement
-
-Sous Windows PowerShell :
-
-```powershell
-# Copier le fichier de configuration d'exemple.
+PowerShell
 Copy-Item .env.example .env
-
-# Générer une nouvelle clé d'application.
 php artisan key:generate
-```
+Configurer la base de données
+Vérifiez vos paramètres dans .env (SQLite par défaut), puis lancez :
 
-### 5. Configurer la base de données
-
-Configurer les paramètres de connexion dans le fichier `.env`.
-
-Pour SQLite, vérifier que la base de données est configurée correctement.
-
-```bash
-# Exécuter les migrations.
+Bash
 php artisan migrate
-```
+Configurer le stockage des images
 
-### 6. Configurer le stockage des images
-
-```bash
-# Créer le lien symbolique vers le stockage public.
+Bash
 php artisan storage:link
-```
+Compiler les ressources frontend
 
-### 7. Compiler les ressources frontend
-
-```bash
-# Compiler les fichiers CSS et JavaScript.
+Bash
 npm run build
-```
+Démarrer le serveur
 
-### 8. Démarrer le serveur
-
-```bash
-# Lancer le serveur de développement Laravel.
+Bash
 php artisan serve
-```
+Application accessible sur http://127.0.0.1:8000.
 
-L'application sera accessible à l'adresse :
+🚀 Déploiement sur EthioDeploy
+Le projet est connecté à la branche main de GitHub et déployé via Docker (PHP 8.4 + Nginx + compilation npm) :
 
-`http://127.0.0.1:8000`
+Configurer les variables d'environnement dans EthioDeploy (APP_KEY, APP_ENV=production, APP_DEBUG=false, connexion MySQL, SMTP Brevo).
 
-## 📧 Configuration des emails
+Base de données : l'onglet Migrations d'EthioDeploy scanne des fichiers *.sql (et non les migrations PHP). En cas d'initialisation manuelle depuis SQLite, exporter le schéma puis l'adapter en MySQL (InnoDB, utf8mb4) dans l'Éditeur SQL.
 
-L'application utilise le service SMTP de **Brevo** pour envoyer les demandes de contact.
+Créer le compte administrateur dans users (mot de passe hashé bcrypt) puis ajouter les options, biens et photos depuis l'espace d'administration.
 
-Les informations SMTP doivent être configurées dans le fichier `.env`.
+📧 Configuration des e-mails
+L'application utilise le service SMTP de Brevo pour envoyer les demandes de contact. Les identifiants doivent être renseignés dans .env (ou dans les variables d'environnement de l'hébergeur) et jamais publiés sur GitHub.
 
-Ne jamais publier les identifiants SMTP ou les informations sensibles sur GitHub.
+👨‍💻 Auteur
+Wesley Houegbe
 
-## 👨‍💻 Auteur
+GitHub : https://github.com/WesleyHOUEGBE-maker   
 
-**Wesley HOUEGBE**
+🎯 Objectif du projet   
+Ce projet a été réalisé dans le cadre de mon apprentissage du développement web avec Laravel. Il m'a permis de mettre en pratique la gestion des relations entre modèles, les opérations CRUD, la validation des formulaires, la gestion des fichiers et l'envoi d'e-mails.   
 
-GitHub : [WesleyHOUEGBE-maker](https://github.com/WesleyHOUEGBE-maker)
-
-## 🎯 Objectif du projet
-
-Ce projet a été réalisé dans le cadre de mon apprentissage du développement web avec Laravel. Il m'a permis de mettre en pratique la gestion des relations entre modèles, les opérations CRUD, la validation des formulaires, la gestion des fichiers et l'envoi d'emails.
-
----
-
-**WesleyImmo — Simplifier la recherche et la gestion immobilière.**
+WesleyImmo — Simplifier la recherche et la gestion immobilière.
