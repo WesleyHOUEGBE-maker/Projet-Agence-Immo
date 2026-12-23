@@ -78,7 +78,7 @@ footer a:hover {
 
                 <div class="d-flex gap-3 mt-4">
 
-                    <a href="#" class="text-info fs-4">
+                    <a href="https://www.facebook.com/profile.php?id=61579782570806" class="text-info fs-4">
                         <i class="bi bi-facebook"></i>
                     </a>
 
@@ -86,11 +86,11 @@ footer a:hover {
                         <i class="bi bi-instagram"></i>
                     </a>
 
-                    <a href="#" class="text-info fs-4">
+                    <a href="https://www.linkedin.com/in/wesley-s%C3%A8noumatin-houegbe-285207458/" class="text-info fs-4">
                         <i class="bi bi-linkedin"></i>
                     </a>
 
-                    <a href="#" class="text-info fs-4">
+                    <a href="https://wa.me/2290150364067" class="text-info fs-4">
                         <i class="bi bi-whatsapp"></i>
                     </a>
 
@@ -132,7 +132,7 @@ footer a:hover {
 
                     <li class="mb-3">
                         <i class="bi bi-github text-info me-2"></i>
-                        <a href="https://github.com/"
+                        <a href="https://github.com/WesleyHOUEGBE-maker"
                            target="_blank"
                            class="text-white-50 text-decoration-none">
                             Notre GitHub
